@@ -8,9 +8,20 @@ function ajouterWallet($wallet)
     $wallets[] = $wallet;
 }
 
-function listerWallets()
+ 
+function mettreAJourSolde($telephone, $montant)
 {
     global $wallets;
-
-    print_r($wallets);
+ 
+    $index = rechercherWallet('telephone', $telephone);
+    $wallets[$index]['solde'] += $montant;
 }
+ 
+function ajouterTransaction($transaction)
+{
+    global $transactions;
+ 
+    $transactions[] = $transaction;
+}
+
+
