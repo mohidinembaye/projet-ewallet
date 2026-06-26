@@ -1,5 +1,6 @@
 <?php
-
+$wallets=[];
+$transactions=[];
 
 
 function creerWallet(){
@@ -166,6 +167,35 @@ function FaireRetrait()
     $frais = calculerFrais($montant);
     afficherSucces("Retrait effectué. Frais appliqués : " . $frais . " CFA");
 }
+function listerTransactions()
+{
+    global $transactions;
+
+    // Retourne l'historique en gardant l'ordre d'ajout
+    return $transactions;
+}
+
+
+function afficherTransactions()
+{
+    $transactions = listerTransactions();
+ 
+    print("\n=== Historique des Transactions ===\n");
+ 
+    if (count($transactions) === 0) {
+        print("Aucune transaction.\n");
+        return;
+    }
+ 
+    for ($i = 0; $i < count($transactions); $i++) {
+        print("---\n");
+        foreach ($transactions[$i] as $cle => $valeur) {
+            print($cle . " : " . $valeur . "\n");
+        }
+    }
+}
+
+
 
 
  

@@ -13,7 +13,15 @@ function routerChoix($choix)
         case "3":
             FaireRetrait();
             break;
-                 
+                    case "4":
+            afficherTransactions();
+            break;
+        case "0":
+            afficherSucces("Au revoir !");
+            break;
+        default:
+            afficherErreur("Choix invalide, veuillez réessayer.");
+
 
        
     
