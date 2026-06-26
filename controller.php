@@ -10,6 +10,10 @@ function routerChoix($choix)
                     case "2":
             FaireDepot();
             break;
+        case "3":
+            FaireRetrait();
+            break;
+                 
 
        
     
