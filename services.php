@@ -23,7 +23,6 @@ function creerWallet(){
         "solde" => $solde
     ];
 
-    // Persiste le wallet en mémoire
     ajouterWallet($wallet);
 
     return $wallet;
@@ -54,7 +53,6 @@ function effectuerDepot($telephone, $montant)
         return $erreur;
     }
 
-    // Met à jour le solde et enregistre la transaction (stockées en mémoire)
     $walletIndex = rechercherWallet('telephone', $telephone);
     if ($walletIndex === "introuvable") {
         return "Wallet introuvable.";
