@@ -1,6 +1,5 @@
 <?php
-$wallets = [];
-$transactions = [];
+
 function ajouterWallet($wallet)
 {
     global $wallets;

@@ -1,7 +1,6 @@
 <?php
 
-$wallets = [];
-$transactions = [];
+
 
 function creerWallet(){
     $nom = saisir("Nom");
@@ -23,7 +22,6 @@ function creerWallet(){
         "solde" => $solde
     ];
 
-    // Persiste le wallet en mémoire
     ajouterWallet($wallet);
 
     return $wallet;
@@ -54,7 +52,6 @@ function effectuerDepot($telephone, $montant)
         return $erreur;
     }
 
-    // Met à jour le solde et enregistre la transaction (stockées en mémoire)
     $walletIndex = rechercherWallet('telephone', $telephone);
     if ($walletIndex === "introuvable") {
         return "Wallet introuvable.";
@@ -71,4 +68,104 @@ function effectuerDepot($telephone, $montant)
 
     return "ok";
 }
+function calculerFrais($montant)
+{
+    if ($montant <= 10000) {
+        return 200;
+    }
+    if ($montant <= 100000) {
+        return 500;
+    }
+    $frais = $montant * 0.01;
+    if ($frais > 5000) {
+        $frais = 5000;
+    }
+    return $frais;
+}
 
+
+function effectuerRetrait($telephone, $montant)
+{
+    $erreur = validerRetrait($telephone, $montant);
+ 
+    if ($erreur !== "ok") {
+        return $erreur;
+    }
+ 
+    $frais = calculerFrais($montant);
+
+    $walletIndex = rechercherWallet('telephone', $telephone);
+    if ($walletIndex === "introuvable") {
+        return "Wallet introuvable.";
+    }
+
+    global $wallets, $transactions;
+    $wallets[$walletIndex]['solde'] -= ($montant + $frais);
+
+    $transactions[] = [
+        'type'      => 'RETRAIT',
+        'telephone' => $telephone,
+        'montant'   => $montant,
+        'frais'     => $frais
+    ];
+
+    return "ok";
+}
+
+function validerSoldeRetrait($telephone, $montant)
+{
+    global $wallets;
+
+    $index = rechercherWallet('telephone', $telephone);
+    if ($index === "introuvable") {
+        return "Wallet introuvable.";
+    }
+
+    $frais = calculerFrais($montant);
+
+    if ($wallets[$index]['solde'] < $montant + $frais) {
+        return "Solde insuffisant.";
+    }
+
+    return "ok";
+}
+
+ 
+ 
+function validerRetrait($telephone, $montant)
+{
+    $validations = [
+        validerWalletExiste($telephone),
+        validerMontant($montant),
+        validerSoldeRetrait($telephone, $montant),
+    ];
+ 
+    for ($i = 0; $i < count($validations); $i++) {
+        if ($validations[$i] !== "ok") {
+            return $validations[$i];
+        }
+    }
+    return "ok";
+}
+
+ 
+function FaireRetrait()
+{
+    print("\n=== Retrait ===\n");
+ 
+    $telephone = saisir("Téléphone");
+    $montant   = (float) saisir("Montant");
+ 
+    $resultat = effectuerRetrait($telephone, $montant);
+ 
+    if ($resultat !== "ok") {
+        afficherErreur($resultat);
+        return;
+    }
+ 
+    $frais = calculerFrais($montant);
+    afficherSucces("Retrait effectué. Frais appliqués : " . $frais . " CFA");
+}
+
+
+ 
