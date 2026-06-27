@@ -1,26 +1,27 @@
 <?php
-
-function ajouterWallet($wallet)
+namespace App\Repository;
+$wallets = [];
+function trouverWalletParTelephone(string $telephone): array|false
 {
     global $wallets;
+ 
+    $resultat = array_filter($wallets, fn($w) => $w['telephone'] === $telephone);
+ 
+    return empty($resultat) ? false : reset($resultat);
+}
+ 
+function trouverWalletParCode(string $code): array|false
+{
+    global $wallets;
+ 
+    $resultat = array_filter($wallets, fn($w) => $w['code'] === $code);
+ 
+    return empty($resultat) ? false : reset($resultat);
+}
 
+function ajouterWallet(array $wallet): void
+{
+    global $wallets;
+ 
     $wallets[] = $wallet;
 }
-
- 
-function mettreAJourSolde($telephone, $montant)
-{
-    global $wallets;
- 
-    $index = rechercherWallet('telephone', $telephone);
-    $wallets[$index]['solde'] += $montant;
-}
- 
-function ajouterTransaction($transaction)
-{
-    global $transactions;
- 
-    $transactions[] = $transaction;
-}
-
-

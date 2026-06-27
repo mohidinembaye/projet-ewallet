@@ -1,31 +1,22 @@
 <?php
+namespace App\Controller;
+
+use function App\Service\traiterCreationWallet;
 
 
-function routerChoix($choix)
+function routerChoix(int $choix): void
 {
     switch ($choix) {
-        case "1":
-            creerWallet();
+        case 1: 
+            traiterCreationWallet();
             break;
-                    case "2":
-            FaireDepot();
+        case 2:
             break;
-        case "3":
-            FaireRetrait();
+        case 3:
             break;
-                    case "4":
-            afficherTransactions();
-            break;
-        case "0":
-            afficherSucces("Au revoir !");
+        case 4:
             break;
         default:
-            afficherErreur("Choix invalide, veuillez réessayer.");
-
-
-       
-    
- 
+            echo "Choix invalide, veuillez réessayer.\n";
     }
 }
- 
