@@ -193,4 +193,45 @@ function effectuerRetrait(string $telephone, float $montant): float
  
     return $frais;
 }
+
+
+function listerTransactions(string $telephone = ''): array
+{
+    global $transactions;
  
+    if ($telephone === '') {
+        return $transactions;
+    }
+ 
+    return array_values(
+        array_filter($transactions, fn($t) => $t['telephone'] === $telephone)
+    );
+}
+
+function listerTousLesWallets(): array
+{
+    global $wallets;
+    return $wallets;
+}
+
+ 
+
+function traiterListeTransactions(): void
+{
+    echo "\n--- Lister les Transactions ---\n";
+    echo "Numéro de téléphone (laisser vide pour tout afficher) : ";
+ 
+    $telephone = trim(fgets(STDIN));
+ 
+    $liste = listerTransactions($telephone);
+ 
+    if (empty($liste)) {
+        echo "Aucune transaction trouvée.\n";
+        return;
+    }
+ 
+    array_walk($liste, function ($t) {
+        $fraisInfo = $t['frais'] > 0 ? " | Frais : {$t['frais']} FCFA" : '';
+        echo "[{$t['type']}] Tel : {$t['telephone']} | Montant : {$t['montant']} FCFA{$fraisInfo} | Solde après : {$t['solde']} FCFA\n";
+    });
+}

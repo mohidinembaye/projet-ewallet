@@ -3,6 +3,8 @@ namespace App\Controller;
 
 use function App\Service\traiterCreationWallet;
 use function App\Service\traiterRetrait;
+use function App\Service\traiterListeTransactions;
+
 
 
 
@@ -20,6 +22,7 @@ function routerChoix(int $choix): void
             traiterRetrait();
             break;
         case 4:
+            traiterListeTransactions();
             break;
         default:
             echo "Choix invalide, veuillez réessayer.\n";
