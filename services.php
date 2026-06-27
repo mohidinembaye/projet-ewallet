@@ -5,9 +5,19 @@ namespace App\Service;
 
 use function App\Validator\validerTelephone;
 use function App\Validator\validerSoldeInitial;
+use function App\Repository\trouverWalletParTelephone;
+use function App\Repository\ajouterTransaction;
+
+
 use function App\Validator\telephoneUnique;
+use function App\Validator\telephoneExiste;
+use function App\Validator\validerMontantPositif;
+use function App\Validator\mettreAJourSolde;
+
+
 use function App\Validator\codeUnique;
 use function App\Service\creerWalletLeService;
+
  
 use function App\Repository\ajouterWallet;
 
@@ -73,4 +83,46 @@ function traiterCreationWallet(): void
     creerWalletLeService($telephone, $nom, (float)$soldeStr, $code);
  
     echo "Wallet créé avec succès pour $nom !\n";
+}
+
+function effectuerDepot(string $telephone, float $montant): void
+{
+    $wallet = trouverWalletParTelephone($telephone);
+ 
+    $nouveauSolde = $wallet['solde'] + $montant;
+ 
+    mettreAJourSolde($telephone, $nouveauSolde);
+ 
+    ajouterTransaction([
+        'telephone' => $telephone,
+        'type'      => 'DEPOT',
+        'montant'   => $montant,
+        'frais'     => 0,
+        'solde'     => $nouveauSolde,
+    ]);
+}
+ 
+function traiterDepot(): void
+{
+    echo "\n--- Faire un Dépôt ---\n";
+ 
+    echo "Numéro de téléphone : ";
+    $telephone = trim(fgets(STDIN));
+ 
+    if (!telephoneExiste($telephone)) {
+        echo "Erreur : wallet introuvable.\n";
+        return;
+    }
+ 
+    echo "Montant à déposer (FCFA) : ";
+    $montantStr = trim(fgets(STDIN));
+ 
+    if (!validerMontantPositif($montantStr)) {
+        echo "Erreur : le montant doit être strictement positif.\n";
+        return;
+    }
+ 
+    effectuerDepot($telephone, (float)$montantStr);
+ 
+    echo "Dépôt effectué avec succès.\n";
 }

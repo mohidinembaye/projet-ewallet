@@ -1,6 +1,7 @@
 <?php
 namespace App\Repository;
 $wallets = [];
+$transactions = [];
 function trouverWalletParTelephone(string $telephone): array|false
 {
     global $wallets;
@@ -25,3 +26,12 @@ function ajouterWallet(array $wallet): void
  
     $wallets[] = $wallet;
 }
+ 
+function ajouterTransaction(array $transaction): void
+{
+    global $transactions;
+ 
+    $transactions[] = $transaction;
+}
+ 
+

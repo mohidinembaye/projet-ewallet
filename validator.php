@@ -35,3 +35,32 @@ function codeUnique(string $code): bool
     return trouverWalletParCode($code) === false;
 }
  
+ 
+function validerMontantPositif(string $valeur): bool
+{
+    return is_numeric($valeur) && (float)$valeur > 0;
+}
+ 
+function soldeDisponible(string $telephone, float $montant, float $frais): bool
+{
+    $wallet = trouverWalletParTelephone($telephone);
+ 
+    if ($wallet === false) {
+        return false;
+    }
+ 
+    return $wallet['solde'] >= ($montant + $frais);
+}
+
+function mettreAJourSolde(string $telephone, float $nouveauSolde): void
+{
+    global $wallets;
+ 
+    $wallets = array_map(function ($w) use ($telephone, $nouveauSolde) {
+        if ($w['telephone'] === $telephone) {
+            $w['solde'] = $nouveauSolde;
+        }
+        return $w;
+    }, $wallets);
+}
+
