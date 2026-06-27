@@ -2,7 +2,8 @@
 namespace App\Controller;
 
 use function App\Service\traiterCreationWallet;
-use function App\Service\traiterDepot;
+use function App\Service\traiterRetrait;
+
 
 
 
@@ -16,6 +17,7 @@ function routerChoix(int $choix): void
              traiterDepot();
             break;
         case 3:
+            traiterRetrait();
             break;
         case 4:
             break;
